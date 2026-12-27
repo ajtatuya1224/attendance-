@@ -1,6 +1,5 @@
 <!DOCTYPE html>
 <html lang="ja">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -10,7 +9,6 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
 </head>
-
 <body>
     <header class="header">
         <div class="header__inner">
@@ -19,9 +17,12 @@
             </a>
         </div>
     </header>
+
     <main>
         <div class="verify__content">
-            @if (session('message'))
+            @if (session('status') === 'verification-link-sent')
+                <div class="verify__flash">認証メールを再送しました。</div>
+            @elseif (session('message'))
                 <div class="verify__flash">{{ session('message') }}</div>
             @endif
 
@@ -41,5 +42,4 @@
         </div>
     </main>
 </body>
-
 </html>
